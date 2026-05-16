@@ -1,0 +1,56 @@
+﻿<Window x:Class="SumEvenNumbers.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SumEvenNumbers.ViewModels"
+        mc:Ignorable="d"
+        Title="Сумма чётных чисел (параллельно)" Height="350" Width="500"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.DataContext>
+        <local:MainViewModel/>
+    </Window.DataContext>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Диапазон -->
+        <Label Grid.Row="0" Grid.Column="0" Content="От:" VerticalAlignment="Center"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding StartNumber, UpdateSourceTrigger=PropertyChanged}" Margin="5"/>
+
+        <Label Grid.Row="1" Grid.Column="0" Content="До:" VerticalAlignment="Center"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding EndNumber, UpdateSourceTrigger=PropertyChanged}" Margin="5"/>
+
+        <!-- Кнопки -->
+        <Button Grid.Row="2" Grid.Column="0" Content="Вычислить" Command="{Binding CalculateCommand}" 
+                Margin="5" Padding="10" Background="LightGreen"/>
+        <Button Grid.Row="2" Grid.Column="1" Content="Отмена" Command="{Binding CancelCommand}" 
+                Margin="5" Padding="10" Background="LightCoral"/>
+
+        <!-- Результат -->
+        <Label Grid.Row="3" Grid.Column="0" Content="Сумма:" FontWeight="Bold"/>
+        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Result}" FontSize="16" FontWeight="Bold" Margin="5" VerticalAlignment="Center"/>
+
+        <!-- Статус -->
+        <Label Grid.Row="4" Grid.Column="0" Content="Статус:"/>
+        <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding Status}" Margin="5" Foreground="Gray"/>
+
+        <!-- Пояснение -->
+        <TextBlock Grid.Row="5" Grid.ColumnSpan="2" TextWrapping="Wrap" Margin="5" 
+                   Text="Вычисление суммы чётных чисел выполняется параллельно через пул потоков. Можно отменить в любой момент." 
+                   Foreground="DarkBlue" FontSize="12"/>
+    </Grid>
+</Window>
